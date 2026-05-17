@@ -1,0 +1,314 @@
+/* Navbar */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+
+.navContent {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: -0.04em;
+}
+
+.logo span {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--primary);
+  letter-spacing: 0.15em;
+  margin-left: 12px;
+  opacity: 0.8;
+  text-transform: uppercase;
+}
+
+.navLinks {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+}
+
+.navLinks a, .navBtn {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-dim);
+  transition: all 200ms var(--ease-out);
+  letter-spacing: 0.01em;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.navLinks a:hover, .navBtn:hover { 
+  color: var(--primary); 
+}
+
+.bookBtn {
+  background: var(--primary);
+  color: white;
+  padding: 12px 28px;
+  border-radius: var(--radius-sm);
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: all 200ms var(--ease-out);
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+  border: none;
+  cursor: pointer;
+}
+
+.bookBtn:hover {
+  background: #4338CA;
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.3);
+  transform: translateY(-1px);
+}
+
+/* Hamburger button */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: var(--radius-sm);
+  transition: background 200ms ease;
+}
+
+.hamburger:hover { background: var(--surface-ice); }
+
+.hamburger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--text);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.hamburger.open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Mobile menu overlay */
+.mobileMenu {
+  position: fixed;
+  top: 80px;
+  left: 0;
+  right: 0;
+  background: rgba(255,255,255,0.98);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  z-index: 999;
+  padding: 24px var(--spacing-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: var(--shadow-lg);
+  animation: menuSlide 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes menuSlide {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.mobileMenu button, .mobileMenu a {
+  display: block;
+  text-align: left;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text-dim);
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  transition: all 200ms ease;
+  background: none;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+}
+
+.mobileMenu button:hover, .mobileMenu a:hover {
+  background: var(--surface-ice);
+  color: var(--primary);
+}
+
+.mobileBookBtn {
+  margin-top: 8px;
+  background: var(--primary) !important;
+  color: white !important;
+  text-align: center !important;
+  font-weight: 800 !important;
+  font-size: 14px !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: var(--radius-sm) !important;
+}
+
+.mobileBookBtn:hover {
+  background: #4338CA !important;
+}
+
+.footer {
+  background: var(--near-white);
+  color: var(--text);
+  padding: 100px 0 48px;
+  border-top: 1px solid var(--border);
+}
+
+.footerContent {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  gap: 64px;
+  margin-bottom: 80px;
+}
+
+@media (max-width: 900px) {
+  .footerContent { grid-template-columns: 1fr 1fr; }
+  .logo span { display: none; }
+  .navLinks { gap: 16px; }
+}
+
+@media (max-width: 768px) {
+  .navLinks { display: none; }
+  .hamburger {
+    display: flex;
+  }
+}
+
+@media (max-width: 600px) {
+  .footerContent { grid-template-columns: 1fr; }
+}
+
+.footerLogo {
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--text);
+  margin-bottom: 20px;
+  letter-spacing: -0.04em;
+}
+
+.footerLogo span { color: var(--primary); }
+
+.footerTagline {
+  color: var(--text-dim);
+  font-size: 15px;
+  line-height: 1.8;
+  max-width: 320px;
+}
+
+.footerLinks h4 {
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+  font-weight: 700;
+}
+
+.footerLinks ul { list-style: none; }
+
+.footerLinks li { margin-bottom: 14px; }
+
+.footerLinks a, .footerBtn {
+  color: var(--text-dim);
+  font-size: 15px;
+  transition: color 200ms ease;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  text-align: left;
+}
+
+.footerLinks a:hover, .footerBtn:hover { color: var(--primary); }
+
+.footerContact p {
+  color: var(--text-dim);
+  font-size: 15px;
+  line-height: 2;
+}
+
+.footerContact strong {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+.bottomBar {
+  border-top: 1px solid var(--border);
+  padding-top: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.bottomBar p {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.bottomGreen { 
+  color: var(--primary) !important; 
+  font-weight: 700; 
+  font-family: var(--font-mono);
+}
+
+@media (min-width: 769px) {
+  .bottomGreen {
+    padding-right: 88px;
+  }
+}
+
+@media (max-width: 768px) {
+  .footer {
+    padding: 60px 0 40px;
+  }
+  .footerContent {
+    gap: 40px;
+    margin-bottom: 48px;
+  }
+  .bottomBar {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+  }
+}
