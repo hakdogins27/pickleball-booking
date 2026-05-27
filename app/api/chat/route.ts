@@ -4,7 +4,8 @@ import { z } from 'zod';
 const chatBodySchema = z.object({
   message: z.string().min(1, "Message cannot be empty"),
   sessionId: z.string().optional(),
-});
+  history: z.array(z.any()).optional(),
+}).passthrough();
 
 // Use a global variable to persist the Map across Next.js HMR reloads
 const globalAny: any = global;
