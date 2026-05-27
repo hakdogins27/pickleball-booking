@@ -1,4 +1,10 @@
 import { NextResponse } from 'next/server';
+import { z } from 'zod';
+
+const chatBodySchema = z.object({
+  message: z.string().min(1, "Message cannot be empty"),
+  sessionId: z.string().optional(),
+});
 
 // Use a global variable to persist the Map across Next.js HMR reloads
 const globalAny: any = global;
@@ -30,7 +36,17 @@ export async function POST(request: Request) {
     }
 
     // 2. Proceed with actual webhook request
-    const body = await request.json();
+    const rawBody = await request.json();
+    const parseResult = chatBodySchema.safeParse(rawBody);
+
+    if (!parseResult.success) {
+      return NextResponse.json(
+        { message: "Invalid request format", errors: parseResult.error.errors },
+        { status: 400 }
+      );
+    }
+
+    const body = parseResult.data;
     
     // Fallback to localhost if environment variable is not set (e.g., during local development without .env)
     const webhookUrl = process.env.N8N_WEBHOOK_URL || 'http://localhost:5678/webhook/sam-automation';
@@ -48,7 +64,14 @@ export async function POST(request: Request) {
       return NextResponse.json({ message: "Sorry, I'm having trouble connecting to the booking system right now." }, { status: response.status });
     }
 
-    const data = await response.json();
+    let data;
+    try {
+      const text = await response.text();
+      data = JSON.parse(text);
+    } catch (e) {
+      console.error('Failed to parse webhook response as JSON. The n8n instance might be sleeping or returning an error page.');
+      return NextResponse.json({ message: "The booking system is currently waking up. Please try again in a minute!" }, { status: 503 });
+    }
     
     // Handle the standard n8n response shape or arrays
     let message = data.message || (Array.isArray(data) && data[0]?.message) || "Got it! Let me assist you.";
