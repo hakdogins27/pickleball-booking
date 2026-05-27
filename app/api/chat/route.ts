@@ -67,7 +67,11 @@ export async function POST(request: Request) {
     let data;
     try {
       const text = await response.text();
-      data = JSON.parse(text);
+      if (!text || text.trim() === '') {
+        data = {};
+      } else {
+        data = JSON.parse(text);
+      }
     } catch (e) {
       console.error('Failed to parse webhook response as JSON. The n8n instance might be sleeping or returning an error page.');
       return NextResponse.json({ message: "The booking system is currently waking up. Please try again in a minute!" }, { status: 503 });
