@@ -41,7 +41,7 @@ export async function POST(request: Request) {
 
     if (!parseResult.success) {
       return NextResponse.json(
-        { message: "Invalid request format", errors: parseResult.error.errors },
+        { message: "Invalid request format", errors: parseResult.error.issues },
         { status: 400 }
       );
     }
